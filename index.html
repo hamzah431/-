@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة التقنية الرقمية 1 | الأول الثانوي - نظام المسارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #0d9488;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary: #14b8a6;
+            --bg-body: #0b1120;
+            --bg-card: #131c31;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #24324d;
+            --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-bottom: 60px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: 1px solid transparent;
+            padding: 7px 12px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: rgba(59, 130, 246, 0.14);
+            color: var(--primary);
+            border-color: rgba(59, 130, 246, 0.25);
+        }
+
+        .theme-toggle {
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+            color: #ffffff;
+            padding: 2.4rem 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            opacity: 0.95;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.4rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.65rem;
+            font-size: 1.15rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .summary-box {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: var(--bg-body);
+            border: 1px solid var(--border);
+            font-size: 0.92rem;
+            display: none;
+        }
+
+        .summary-box.open {
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: right;
+            padding: 10px 14px;
+            margin: 8px 0;
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--primary);
+        }
+
+        .quiz-option.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+
+        .quiz-option.wrong {
+            background-color: #fee2e2;
+            border-color: #dc2626;
+            color: #7f1d1d;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+        }
+
+        input, textarea, select {
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-size: 0.96rem;
+        }
+
+        ul.clean-list {
+            padding-right: 1.4rem;
+            line-height: 2;
+            color: var(--text-muted);
+        }
+
+        ul.clean-list a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        ul.clean-list a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            margin-top: 3.5rem;
+            font-size: 0.92rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">بوابة التقنية الرقمية</div>
+            <nav id="nav-menu">
+                <button class="active" onclick="showSection('summaries', this)">ملخصات الوحدات</button>
+                <button onclick="showSection('models', this)">النماذج والتدريبات</button>
+                <button onclick="showSection('questions', this)">الأسئلة التفاعلية</button>
+                <button onclick="showSection('inquiries', this)">الاستفسارات</button>
+                <button onclick="showSection('enrichment', this)">إثراءات</button>
+                <button onclick="showSection('sites', this)">مواقع مفيدة</button>
+                <button onclick="showSection('sources', this)">المصادر</button>
+                <button onclick="showSection('contact', this)">التواصل</button>
+            </nav>
+            <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">الوضع النهاري</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>منصة مقرر التقنية الرقمية 1</h1>
+            <p>الصف الأول الثانوي - نظام المسارات | ملخصات، تدريبات، أسئلة تفاعلية، ومصادر تعليمية</p>
+        </section>
+
+        <!-- 1. ملخصات الوحدات -->
+        <section id="summaries" class="section active">
+            <h2 class="section-title">ملخصات الوحدات الدراسية</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>الوحدة الأولى: أساسيات علم أجهزة الحاسب</h3>
+                    <p>تمثيل البيانات، بنية الحاسب ودورة الجلب والتنفيذ، أنظمة التشغيل، أساسيات الشبكات، وتقنية المعلومات والمجتمع.</p>
+                    <button class="btn" onclick="toggleSummary('sum-1')">عرض الملخص</button>
+                    <div id="sum-1" class="summary-box">
+                        يعتمد الحاسب داخلياً على النظام الثنائي (0 و 1)، وتُنظم مكوناته وفق معمارية فون نيومان (CPU، الذاكرة الرئيسة، النواقل، الإدخال والإخراج)، بينما ينقل البيانات عبر الشبكات باستخدام تحويل الحزم وبروتوكولات TCP/IP وجدران الحماية.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>الوحدة الثانية: العمل عبر الإنترنت</h3>
+                    <p>المستندات السحابية، الاجتماعات عبر الإنترنت، بث العروض التقديمية، إدارة الملاحظات، والخرائط الذهنية.</p>
+                    <button class="btn" onclick="toggleSummary('sum-2')">عرض الملخص</button>
+                    <div id="sum-2" class="summary-box">
+                        تتيح خدمات ون درايف وجوجل درايف التحرير التعاوني وحفظ الملفات سحابياً، وتُستخدم أدوات مثل تيمز وويبكس وزووم للاجتماعات وبث العروض، وون نوت لتنظيم الملاحظات، وفري بلان لبناء الخرائط الذهنية.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>الوحدة الثالثة: التقنية والحياة</h3>
+                    <p>أنظمة المراقبة والتحكم والمستشعرات، الذكاء الاصطناعي وتعلم الآلة، التقنيات الناشئة، والصحة والبيئة.</p>
+                    <button class="btn" onclick="toggleSummary('sum-3')">عرض الملخص</button>
+                    <div id="sum-3" class="summary-box">
+                        تنقسم أنظمة التحكم إلى مفتوحة ومغلقة وتعتمد على المستشعرات، بينما يمكّن تعلم الآلة الأنظمة من التنبؤ والتحسن من البيانات، وتبرز تقنيات مثل إنترنت الأشياء والحوسبة السحابية مع مراعاة الأثر الصحي والبيئي.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>الوحدة الرابعة: البرمجة بلغة HTML</h3>
+                    <p>إنشاء موقع إلكتروني، بنية المحتوى (القوائم، الروابط التشعبية، الوسائط)، وإنشاء نموذج بلغة HTML.</p>
+                    <button class="btn" onclick="toggleSummary('sum-4')">عرض الملخص</button>
+                    <div id="sum-4" class="summary-box">
+                        تُبنى صفحات الويب باستخدام وسوم HTML الأساسية مثل العناوين والفقرات والقوائم المرتبة وغير المرتبة والروابط التشعبية والصور والنماذج التفاعلية.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. النماذج والتدريبات -->
+        <section id="models" class="section">
+            <h2 class="section-title">النماذج والتدريبات التطبيقية</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>تدريبات الأنظمة العددية والبوابات المنطقية</h3>
+                    <p>التحويل بين الثنائي والعشري والستة عشري، وجداول الحقيقة لبوابات NOT و AND و OR و XOR.</p>
+                    <button class="btn" onclick="alert('يمكنك تطبيق التحويلات مباشرة عبر حاسبة ويندوز بوضع مبرمج.')">إرشاد التطبيق</button>
+                </div>
+                <div class="card">
+                    <h3>مشاريع الوحدات الدراسية</h3>
+                    <p>خط زمني لتطور الحواسيب وعلمائها، عرض حول الفجوة الرقمية وحلولها، ومشروع الطاقة الشمسية.</p>
+                    <button class="btn" onclick="alert('استخدم أداة Freeplane للخرائط الذهنية و OneDrive للتعاون الجماعي.')">خطوات التنفيذ</button>
+                </div>
+                <div class="card">
+                    <h3>بناء صفحة ويب تعليمية بلغة HTML</h3>
+                    <p>تطبيق وسوم العناوين، الفقرات، القوائم، الروابط، الصور، والنماذج في محرر نصي.</p>
+                    <button class="btn" onclick="alert('احفظ ملفك بامتداد .html وافتحه في المتصفح لمعاينة النتيجة.')">تعليمات الحفظ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. الأسئلة التفاعلية -->
+        <section id="questions" class="section">
+            <h2 class="section-title">الأسئلة التفاعلية</h2>
+            <div class="card" style="max-width: 720px; margin: 0 auto;">
+                <h3 id="quiz-counter">السؤال 1 من 3</h3>
+                <p id="quiz-question" style="font-weight: 700; color: var(--text-main); margin-top: 0.75rem;"></p>
+                <div id="quiz-options"></div>
+                <div id="quiz-result" style="margin-top: 1rem; font-weight: 700;"></div>
+                <button class="btn" id="next-quiz-btn" style="margin-top: 1rem; display: none;" onclick="nextQuestion()">السؤال التالي</button>
+            </div>
+        </section>
+
+        <!-- 4. الاستفسارات -->
+        <section id="inquiries" class="section">
+            <h2 class="section-title">الاستفسارات والأسئلة</h2>
+            <div class="card">
+                <h3>طرح استفسار حول المقرر</h3>
+                <form onsubmit="handleFormSubmit(event, 'تم تسجيل استفسارك بنجاح.')">
+                    <input type="text" placeholder="الاسم الكامل" required>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <select required>
+                        <option value="">اختر الوحدة الدراسية</option>
+                        <option value="u1">الوحدة الأولى: أساسيات علم أجهزة الحاسب</option>
+                        <option value="u2">الوحدة الثانية: العمل عبر الإنترنت</option>
+                        <option value="u3">الوحدة الثالثة: التقنية والحياة</option>
+                        <option value="u4">الوحدة الرابعة: البرمجة بلغة HTML</option>
+                    </select>
+                    <textarea rows="4" placeholder="اكتب سؤالك أو استفسارك بوضوح..." required></textarea>
+                    <button type="submit" class="btn">إرسال الاستفسار</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 5. إثراءات -->
+        <section id="enrichment" class="section">
+            <h2 class="section-title">معلومات إثرائية</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>الفرق بين الإنترنت والشبكة العنكبوتية</h3>
+                    <p>الإنترنت شبكة عالمية تربط الأجهزة وتوفر خدمات متعددة، بينما الشبكة العنكبوتية (WWW) إحدى خدماته القائمة على المستندات المترابطة عبر عناوين URL وبروتوكولي HTTP و HTTPS.</p>
+                </div>
+                <div class="card">
+                    <h3>أنظمة التحكم المفتوحة والمغلقة</h3>
+                    <p>يعتمد نظام التحكم المغلق على التغذية الراجعة ومقارنة المخرجات الفعلية بالقيمة المطلوبة (مثل مكيف الهواء)، بينما لا يعتمد نظام التحكم المفتوح على التغذية الراجعة (مثل الغسالة التقليدية).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. مواقع مفيدة -->
+        <section id="sites" class="section">
+            <h2 class="section-title">مواقع وأدوات مفيدة</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>منصة عين الإثرائية</h3>
+                    <p>دروس رقمية وأنشطة داعمة لمناهج وزارة التعليم.</p>
+                    <a href="https://www.ien.edu.sa" target="_blank" rel="noopener noreferrer" class="btn">زيارة المنصة</a>
+                </div>
+                <div class="card">
+                    <h3>W3Schools</h3>
+                    <p>مرجع تفاعلي لتجربة وسوم HTML وتنسيقات صفحات الويب.</p>
+                    <a href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer" class="btn">زيارة الموقع</a>
+                </div>
+                <div class="card">
+                    <h3>موسوعة حسوب</h3>
+                    <p>توثيق عربي منظم للمفاهيم البرمجية وتقنيات الويب.</p>
+                    <a href="https://wiki.hsoub.com" target="_blank" rel="noopener noreferrer" class="btn">زيارة الموسوعة</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. المصادر -->
+        <section id="sources" class="section">
+            <h2 class="section-title">المصادر والمراجع</h2>
+            <div class="card">
+                <ul class="clean-list">
+                    <li>كتاب التقنية الرقمية 1 - التعليم الثانوي - نظام المسارات - السنة الأولى المشتركة (وزارة التعليم).</li>
+                    <li><a href="https://www.ien.edu.sa" target="_blank" rel="noopener noreferrer">منصة عين الإثرائية</a></li>
+                    <li><a href="https://www.moe.gov.sa" target="_blank" rel="noopener noreferrer">موقع وزارة التعليم</a></li>
+                    <li><a href="https://sourceforge.net/projects/freeplane" target="_blank" rel="noopener noreferrer">أداة الخرائط الذهنية Freeplane</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 8. التواصل -->
+        <section id="contact" class="section">
+            <h2 class="section-title">التواصل</h2>
+            <div class="card">
+                <form onsubmit="handleFormSubmit(event, 'تم إرسال رسالتك بنجاح.')">
+                    <input type="text" placeholder="الاسم" required>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <textarea rows="4" placeholder="اكتب رسالتك هنا..." required></textarea>
+                    <button type="submit" class="btn">إرسال الرسالة</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>بوابة مقرر التقنية الرقمية 1 - الصف الأول الثانوي (نظام المسارات)</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId, btnElement) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            if (btnElement) btnElement.classList.add('active');
+        }
+
+        function toggleSummary(id) {
+            const box = document.getElementById(id);
+            box.classList.toggle('open');
+        }
+
+        function updateThemeButtonLabel() {
+            const btn = document.getElementById('theme-btn');
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            btn.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+        }
+
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.removeAttribute('data-theme');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+            }
+            updateThemeButtonLabel();
+        }
+
+        const quizData = [
+            {
+                q: "ما أصغر خانة لتمثيل البيانات في أجهزة الحاسب وتأخذ القيمة 0 أو 1؟",
+                options: ["البايت (Byte)", "البت (Bit)", "القطاع (Sector)", "المسجل (Register)"],
+                answer: 1,
+                explanation: "البت (Bit) هو أصغر خانة ثنائية ويمثل 0 أو 1."
+            },
+            {
+                q: "أي نظام من أنظمة الشبكات يترجم أسماء المضيفين القابلة للقراءة إلى عناوين IP؟",
+                options: ["نظام اسم المجال (DNS)", "بروتوكول نقل الملفات (FTP)", "جدار الحماية (Firewall)", "النواقل (Bus)"],
+                answer: 0,
+                explanation: "يقوم نظام اسم المجال (DNS) بتحويل أسماء المضيفين إلى عناوين IP المقابلة."
+            },
+            {
+                q: "ما هو الوسم المسؤول عن إنشاء عنوان رئيسي من المستوى الأول في لغة HTML؟",
+                options: ["<p>", "<h1>", "<title>", "<head>"],
+                answer: 1,
+                explanation: "الوسم <h1> يمثل العنوان الرئيسي من المستوى الأول."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        function renderQuestion() {
+            const item = quizData[currentQuestionIndex];
+            document.getElementById('quiz-counter').textContent = `السؤال ${currentQuestionIndex + 1} من ${quizData.length}`;
+            document.getElementById('quiz-question').textContent = item.q;
+            document.getElementById('quiz-result').textContent = '';
+            document.getElementById('next-quiz-btn').style.display = 'none';
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            item.options.forEach((optText, idx) => {
+                const button = document.createElement('button');
+                button.className = 'quiz-option';
+                button.textContent = optText;
+                button.onclick = () => checkAnswer(button, idx === item.answer, item.explanation);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(btn, isCorrect, explanation) {
+            document.querySelectorAll('.quiz-option').forEach(opt => opt.disabled = true);
+            const resultDiv = document.getElementById('quiz-result');
+            if (isCorrect) {
+                btn.classList.add('correct');
+                resultDiv.style.color = '#16a34a';
+                resultDiv.textContent = `إجابة صحيحة. ${explanation}`;
+            } else {
+                btn.classList.add('wrong');
+                resultDiv.style.color = '#dc2626';
+                resultDiv.textContent = `إجابة غير صحيحة. ${explanation}`;
+            }
+            if (currentQuestionIndex < quizData.length - 1) {
+                document.getElementById('next-quiz-btn').style.display = 'inline-block';
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            renderQuestion();
+        }
+
+        function handleFormSubmit(e, message) {
+            e.preventDefault();
+            alert(message);
+            e.target.reset();
+        }
+
+        updateThemeButtonLabel();
+        renderQuestion();
+    </script>
+</body>
+</html>

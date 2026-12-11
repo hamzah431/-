@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التواصل والاستفسارات | بوابة التقنية الرقمية 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #0d9488;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary: #14b8a6;
+            --bg-body: #0b1120;
+            --bg-card: #131c31;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #24324d;
+            --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-bottom: 60px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(59, 130, 246, 0.14);
+            color: var(--primary);
+        }
+
+        .theme-toggle {
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+            color: #ffffff;
+            padding: 2.4rem 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2.2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            opacity: 0.95;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.45fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-card, .form-card, .faq-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card {
+            margin-bottom: 1.4rem;
+        }
+
+        .info-item {
+            margin-bottom: 1.1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .info-text h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .info-text p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        .form-card {
+            padding: 2rem;
+        }
+
+        .form-card h2 {
+            color: var(--primary);
+            margin-bottom: 1.4rem;
+            font-size: 1.45rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.6rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.15rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .status-msg {
+            margin-top: 1rem;
+            font-weight: 700;
+            color: #16a34a;
+            font-size: 0.95rem;
+        }
+
+        .faq-section {
+            margin-top: 3rem;
+        }
+
+        .faq-section h2 {
+            font-size: 1.45rem;
+            color: var(--primary);
+            margin-bottom: 1.4rem;
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+            padding-bottom: 0.4rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+        }
+
+        .faq-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.45rem;
+            font-size: 1.05rem;
+        }
+
+        .faq-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            margin-top: 3.5rem;
+            font-size: 0.92rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">بوابة التقنية الرقمية</a>
+            <nav>
+                <a href="index.html">الرئيسية</a>
+                <a href="index.html#summaries">ملخصات الوحدات</a>
+                <a href="index.html#models">النماذج والتدريبات</a>
+                <a href="index.html#questions">الأسئلة التفاعلية</a>
+                <a href="contact.html" class="active">التواصل والاستفسارات</a>
+            </nav>
+            <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">الوضع النهاري</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>مركز التواصل والاستفسارات</h1>
+            <p>مقرر التقنية الرقمية 1 - الصف الأول الثانوي (نظام المسارات) | استقبال الأسئلة والتكليفات والمقترحات</p>
+        </section>
+
+        <div class="contact-wrapper">
+            <div>
+                <div class="info-card">
+                    <h3 style="margin-bottom: 1.1rem; color: var(--primary);">معلومات المتابعة والدعم</h3>
+
+                    <div class="info-item">
+                        <div class="info-text">
+                            <h4>المقر التعليمي</h4>
+                            <p>معمل الحاسب والتقنية الرقمية - المرحلة الثانوية</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-text">
+                            <h4>البريد الإلكتروني</h4>
+                            <p>digital.skills@school.edu.sa</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-text">
+                            <h4>أوقات متابعة الاستفسارات</h4>
+                            <p>الأحد إلى الخميس خلال ساعات الدوام الدراسي</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-text">
+                            <h4>القنوات المعتمدة</h4>
+                            <p>منصة مدرستي، منصة عين الإثرائية، ومجلدات العمل السحابية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4 style="color: var(--secondary); margin-bottom: 0.4rem;">إرشاد قبل الإرسال</h4>
+                    <p style="font-size: 0.92rem; color: var(--text-muted);">
+                        عند الاستفسار عن وحدة دراسية أو مشروع عملي، يُفضل ذكر اسم الوحدة أو الدرس (مثل الأنظمة العددية، الشبكات، الخرائط الذهنية، أو لغة HTML) لتوضيح المطلوب بدقة.
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h2>نموذج إرسال استفسار أو رسالة</h2>
+                <form id="contactForm" onsubmit="submitContactForm(event)">
+                    <div class="form-group">
+                        <label for="studentName">الاسم الكامل</label>
+                        <input type="text" id="studentName" class="form-control" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentClass">الصف والشعبة</label>
+                            <select id="studentClass" class="form-control" required>
+                                <option value="">اختر الشعبة...</option>
+                                <option value="أول ثانوي - 1">أول ثانوي - 1</option>
+                                <option value="أول ثانوي - 2">أول ثانوي - 2</option>
+                                <option value="أول ثانوي - 3">أول ثانوي - 3</option>
+                                <option value="أول ثانوي - 4">أول ثانوي - 4</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-control" placeholder="name@domain.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subjectType">نوع الموضوع</label>
+                        <select id="subjectType" class="form-control" required>
+                            <option value="lesson">استفسار عن درس في المقرر</option>
+                            <option value="assignment">تكليف أو نشاط تطبيقي</option>
+                            <option value="tools">مساعدة في أدوات العمل (HTML / Freeplane / OneDrive)</option>
+                            <option value="suggestion">مقترح لتطوير محتوى البوابة</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">نص الرسالة</label>
+                        <textarea id="message" class="form-control" rows="5" placeholder="اكتب استفسارك أو ملاحظتك بوضوح..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">إرسال الرسالة</button>
+                    <div id="formStatus" class="status-msg" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+
+        <section class="faq-section">
+            <h2>الأسئلة الشائعة حول التكليفات والتطبيقات</h2>
+
+            <div class="faq-item">
+                <h4>كيف أسلّم مشاريع وتدريبات لغة HTML؟</h4>
+                <p>احفظ ملفات مشروعك (مثل index.html وأي ملفات مرتبطة به) داخل مجلد منظم، ثم ارفع الرابط أو الملف وفق التعليمات المحددة في التكليف الدراسي.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>ما الأدوات المستخدمة في دروس العمل عبر الإنترنت والبرمجة؟</h4>
+                <p>تُستخدم أدوات المستندات السحابية ومشاركة الملفات (مثل OneDrive)، وبرامج الخرائط الذهنية (مثل Freeplane)، ومحررات النصوص ومتصفحات الويب لتطبيق دروس HTML.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>كيف أتحقق من صحة التحويلات العددية ودوائر البوابات المنطقية؟</h4>
+                <p>يمكنك مراجعة قواعد التمثيل الثنائي والستة عشري وجداول الحقيقة، واستخدام حاسبة ويندوز في وضع مبرمج للتحقق السريع من الأرقام.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>بوابة مقرر التقنية الرقمية 1 - الصف الأول الثانوي (نظام المسارات)</p>
+    </footer>
+
+    <script>
+        function updateThemeButtonLabel() {
+            const btn = document.getElementById('theme-btn');
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            btn.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+        }
+
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.removeAttribute('data-theme');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+            }
+            updateThemeButtonLabel();
+        }
+
+        function submitContactForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('studentName').value.trim();
+            const statusEl = document.getElementById('formStatus');
+            statusEl.textContent = `تم تجهيز واستلام رسالتك بنجاح يا ${name}.`;
+            event.target.reset();
+        }
+
+        updateThemeButtonLabel();
+    </script>
+</body>
+</html>
